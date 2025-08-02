@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WOW WATERS - Your Brand, Your Bottle</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font from Google Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Custom colors and font family */
+        :root {
+            --primary-color: #0c4a6e; /* Dark Blue from logo */
+            --secondary-color: #bfa571; /* Gold from logo */
+            --text-color: #e2e8f0; /* Light Gray */
+            --bg-dark: #121212; /* Very dark background */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-color);
+        }
+        .bg-primary { background-color: var(--primary-color); }
+        .text-secondary { color: var(--secondary-color); }
+        .border-secondary { border-color: var(--secondary-color); }
+        .bg-secondary { background-color: var(--secondary-color); }
+        .hover\:bg-secondary:hover { background-color: var(--secondary-color); }
+        .hover\:text-secondary:hover { color: var(--secondary-color); }
+
+        /* Animation for the advertisement mock-up */
+        @keyframes ad-animation {
+            0%   { content: "Your Ad Here"; }
+            33%  { content: "Coffee Shop Promo"; }
+            66%  { content: "Fitness Gym Offer"; }
+            100% { content: "Local Bakery Deal"; }
+        }
+
+        .animated-ad::after {
+            content: "Your Ad Here";
+            animation: ad-animation 8s infinite;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-weight: bold;
+            font-size: 0.8rem;
+            color: var(--primary-color);
+            text-align: center;
+            width: 80%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Responsive styling for the bottle container */
+        .bottle-container {
+            width: 100%;
+            height: 300px;
+            max-width: 200px;
+        }
+        @media (min-width: 768px) {
+            .bottle-container {
+                width: 300px;
+                height: 450px;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="bg-bg-dark text-text-color sticky top-0 z-50 shadow-md">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo with image provided by user -->
+            <a href="#" class="flex items-center space-x-2">
+                <!-- Inline SVG for the logo based on the provided image -->
+                <svg class="h-10 w-auto" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50.4563 118.961C48.0934 119.524 45.4523 119.524 43.0894 118.961C39.0435 118.016 35.5398 116.326 32.4842 114.004C29.4285 111.681 26.8378 108.835 24.7126 105.53C22.5874 102.224 20.9329 98.5359 19.8219 94.5937C18.7109 90.6515 18.1404 86.4716 18.1404 82.2625C18.1404 78.0534 18.7109 73.8735 19.8219 69.9314C20.9329 65.9892 22.5874 62.3012 24.7126 58.9955C26.8378 55.6901 29.4285 52.8436 32.4842 50.5215C35.5398 48.1995 39.0435 46.5097 43.0894 45.5647C45.4523 45.0022 48.0934 45.0022 50.4563 45.5647C54.5022 46.5097 58.0059 48.1995 61.0616 50.5215C64.1172 52.8436 66.7079 55.6901 68.8331 58.9955C70.9583 62.3012 72.6128 65.9892 73.7238 69.9314C74.8348 73.8735 75.4053 78.0534 75.4053 82.2625C75.4053 86.4716 74.8348 90.6515 73.7238 94.5937C72.6128 98.5359 70.9583 102.224 68.8331 105.53C66.7079 108.835 64.1172 111.681 61.0616 114.004C58.0059 116.326 54.5022 118.016 50.4563 118.961Z" fill="#bfa571"/>
+                    <path d="M50.4563 45.5647C54.5022 46.5097 58.0059 48.1995 61.0616 50.5215C64.1172 52.8436 66.7079 55.6901 68.8331 58.9955C70.9583 62.3012 72.6128 65.9892 73.7238 69.9314C74.8348 73.8735 75.4053 78.0534 75.4053 82.2625C75.4053 86.4716 74.8348 90.6515 73.7238 94.5937C72.6128 98.5359 70.9583 102.224 68.8331 105.53C66.7079 108.835 64.1172 111.681 61.0616 114.004C58.0059 116.326 54.5022 118.016 50.4563 118.961C48.0934 119.524 45.4523 119.524 43.0894 118.961C39.0435 118.016 35.5398 116.326 32.4842 114.004C29.4285 111.681 26.8378 108.835 24.7126 105.53C22.5874 102.224 20.9329 98.5359 19.8219 94.5937C18.7109 90.6515 18.1404 86.4716 18.1404 82.2625C18.1404 78.0534 18.7109 73.8735 19.8219 69.9314C20.9329 65.9892 22.5874 62.3012 24.7126 58.9955C26.8378 55.6901 29.4285 52.8436 32.4842 50.5215C35.5398 48.1995 39.0435 46.5097 43.0894 45.5647C45.4523 45.0022 48.0934 45.0022 50.4563 45.5647ZM50.4563 118.961C48.0934 119.524 45.4523 119.524 43.0894 118.961C39.0435 118.016 35.5398 116.326 32.4842 114.004C29.4285 111.681 26.8378 108.835 24.7126 105.53C22.5874 102.224 20.9329 98.5359 19.8219 94.5937C18.7109 90.6515 18.1404 86.4716 18.1404 82.2625C18.1404 78.0534 18.7109 73.8735 19.8219 69.9314C20.9329 65.9892 22.5874 62.3012 24.7126 58.9955C26.8378 55.6901 29.4285 52.8436 32.4842 50.5215C35.5398 48.1995 39.0435 46.5097 43.0894 45.5647C45.4523 45.0022 48.0934 45.0022 50.4563 45.5647Z" stroke="#bfa571" stroke-width="2"/>
+                </svg>
+                <div class="text-xl font-bold text-secondary">WOW WATERS</div>
+            </a>
+            
+            <!-- Navigation links -->
+            <ul class="hidden md:flex space-x-6 text-sm font-medium">
+                <li><a href="#home" class="text-text-color hover:text-secondary transition-colors duration-300">Home</a></li>
+                <li><a href="#idea" class="text-text-color hover:text-secondary transition-colors duration-300">Our Idea</a></li>
+                <li><a href="#how-it-works" class="text-text-color hover:text-secondary transition-colors duration-300">How It Works</a></li>
+                <li><a href="#contact" class="text-text-color hover:text-secondary transition-colors duration-300">Contact Us</a></li>
+            </ul>
+
+            <!-- Mobile menu button -->
+            <button class="md:hidden text-text-color focus:outline-none" onclick="toggleMenu()">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </nav>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-primary text-text-color py-4">
+            <ul class="flex flex-col items-center space-y-4 text-sm font-medium">
+                <li><a href="#home" class="hover:text-secondary transition-colors duration-300">Home</a></li>
+                <li><a href="#idea" class="hover:text-secondary transition-colors duration-300">Our Idea</a></li>
+                <li><a href="#how-it-works" class="hover:text-secondary transition-colors duration-300">How It Works</a></li>
+                <li><a href="#contact" class="hover:text-secondary transition-colors duration-300">Contact Us</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="h-screen flex items-center justify-center text-center bg-bg-dark text-text-color relative overflow-hidden">
+            <div class="z-10 px-4">
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight text-secondary mb-4">
+                    Your Brand, Your Bottle.
+                </h1>
+                <p class="text-lg md:text-xl max-w-2xl mx-auto mb-8">
+                    Turn every sip into a brand-building opportunity. We offer customized water bottles with your unique advertisements.
+                </p>
+                <a href="#idea" class="bg-secondary text-primary font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-2xl transition-all duration-300">
+                    Learn More
+                </a>
+            </div>
+            <!-- Background element for visual flair -->
+            <div class="absolute inset-0 z-0 opacity-10">
+                <div class="w-full h-full bg-cover bg-center" style="background-image: url('https://placehold.co/1920x1080/0c4a6e/bfa571?text=WOW+WATERS');"></div>
+            </div>
+        </section>
+
+        <!-- Our Idea Section -->
+        <section id="idea" class="py-20 md:py-32 bg-primary text-text-color">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col md:flex-row items-center justify-between space-y-12 md:space-y-0 md:space-x-16">
+                    <div class="md:w-1/2">
+                        <h2 class="text-3xl md:text-4xl font-bold text-secondary mb-4">
+                            Our Vision: A New Era of Advertisement
+                        </h2>
+                        <p class="text-lg leading-relaxed mb-6">
+                            WOW WATERS provides a fresh and impactful way for small businesses to reach their local community. Instead of traditional, expensive advertising, your brand's message is printed directly onto our high-quality water bottles.
+                        </p>
+                        <p class="text-lg leading-relaxed">
+                            This creates a portable, tangible advertisement that customers can carry with them, spreading your brand's presence in a memorable way. It's cost-effective, eye-catching, and helps you connect with your audience in a unique, refreshing manner.
+                        </p>
+                    </div>
+                    <!-- Animated mock-up of a customized bottle -->
+                    <div class="md:w-1/2 flex justify-center items-center">
+                        <div class="relative bottle-container transition-transform duration-500 ease-in-out hover:scale-105">
+                            <!-- SVG Bottle shape -->
+                            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 200 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="50" y="50" width="100" height="200" rx="20" fill="#cbd5e1" stroke="#4a5568" stroke-width="3"/>
+                                <path d="M60 50 L140 50 Q150 40 140 30 L60 30 Q50 40 60 50 Z" fill="#4a5568"/>
+                                <circle cx="100" cy="20" r="10" fill="#4a5568"/>
+                                <!-- The label area for the dynamic ad -->
+                                <rect x="60" y="90" width="80" height="120" fill="#f0f4f8" stroke="#4a5568" stroke-width="1" rx="5"/>
+                            </svg>
+                            <!-- The animated advertisement text placed on the label -->
+                            <div class="animated-ad absolute top-[30%] left-[25%] w-[50%] h-[40%] rounded-md text-sm md:text-base flex items-center justify-center"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="py-20 md:py-32 bg-bg-dark text-text-color">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-secondary mb-12">
+                    Simple. Effective. Refreshing.
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                    <!-- Step 1 -->
+                    <div class="p-8 rounded-lg border-2 border-secondary shadow-lg">
+                        <i class="fas fa-box text-5xl text-secondary mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-2">1. Choose Your Bottles</h3>
+                        <p class="text-sm">Select the quantity and type of bottles that fit your business needs and budget.</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="p-8 rounded-lg border-2 border-secondary shadow-lg">
+                        <i class="fas fa-upload text-5xl text-secondary mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-2">2. Upload Your Ad</h3>
+                        <p class="text-sm">Easily submit your custom logo or advertising artwork through our simple online portal.</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="p-8 rounded-lg border-2 border-secondary shadow-lg">
+                        <i class="fas fa-truck text-5xl text-secondary mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-2">3. We Print & Deliver</h3>
+                        <p class="text-sm">Our team prints your design with precision and delivers the finished bottles right to your door.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section id="why-us" class="py-20 md:py-32 bg-primary text-text-color">
+            <div class="container mx-auto px-6">
+                <div class="text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold text-secondary mb-12">
+                        Why WOW WATERS?
+                    </h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Benefit 1 -->
+                    <div class="flex items-start space-x-4 p-6 rounded-lg bg-primary border border-secondary shadow-lg">
+                        <i class="fas fa-bullhorn text-4xl text-secondary"></i>
+                        <div>
+                            <h3 class="text-lg font-semibold mb-1">Targeted Local Advertising</h3>
+                            <p class="text-sm text-gray-300">Reach your community where they live, work, and play, with a message they can't ignore.</p>
+                        </div>
+                    </div>
+                    <!-- Benefit 2 -->
+                    <div class="flex items-start space-x-4 p-6 rounded-lg bg-primary border border-secondary shadow-lg">
+                        <i class="fas fa-money-bill-wave text-4xl text-secondary"></i>
+                        <div>
+                            <h3 class="text-lg font-semibold mb-1">Cost-Effective & Tangible</h3>
+                            <p class="text-sm text-gray-300">Get a physical, long-lasting advertisement for a fraction of the cost of traditional marketing.</p>
+                        </div>
+                    </div>
+                    <!-- Benefit 3 -->
+                    <div class="flex items-start space-x-4 p-6 rounded-lg bg-primary border border-secondary shadow-lg">
+                        <i class="fas fa-leaf text-4xl text-secondary"></i>
+                        <div>
+                            <h3 class="text-lg font-semibold mb-1">Eco-Conscious Choice</h3>
+                            <p class="text-sm text-gray-300">Our bottles are made from recyclable materials, offering a greener advertising solution.</p>
+                        </div>
+                    </div>
+                    <!-- Benefit 4 -->
+                    <div class="flex items-start space-x-4 p-6 rounded-lg bg-primary border border-secondary shadow-lg">
+                        <i class="fas fa-handshake text-4xl text-secondary"></i>
+                        <div>
+                            <h3 class="text-lg font-semibold mb-1">Support Small Businesses</h3>
+                            <p class="text-sm text-gray-300">We are dedicated to helping local entrepreneurs grow and thrive in their communities.</p>
+                        </div>
+                    </div>
+                    <!-- Benefit 5 -->
+                    <div class="flex items-start space-x-4 p-6 rounded-lg bg-primary border border-secondary shadow-lg">
+                        <i class="fas fa-palette text-4xl text-secondary"></i>
+                        <div>
+                            <h3 class="text-lg font-semibold mb-1">Full Customization</h3>
+                            <p class="text-sm text-gray-300">Upload any design, logo, or message you want to make your bottles truly your own.</p>
+                        </div>
+                    </div>
+                    <!-- Benefit 6 -->
+                    <div class="flex items-start space-x-4 p-6 rounded-lg bg-primary border border-secondary shadow-lg">
+                        <i class="fas fa-shipping-fast text-4xl text-secondary"></i>
+                        <div>
+                            <h3 class="text-lg font-semibold mb-1">Fast & Reliable Delivery</h3>
+                            <p class="text-sm text-gray-300">We ensure your custom bottles are delivered quickly and safely, ready to be distributed.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action / Contact Section -->
+        <section id="contact" class="py-20 md:py-32 bg-bg-dark text-text-color text-center">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-secondary mb-4">
+                    Ready to Make a Splash?
+                </h2>
+                <p class="text-lg md:text-xl max-w-2xl mx-auto mb-8">
+                    Contact us today to get started with your custom bottles.
+                </p>
+                <!-- Contact Information -->
+                <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-8 mb-8">
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-phone-alt text-xl text-secondary"></i>
+                        <span class="text-lg">(+91) 80095 74022</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-envelope text-xl text-secondary"></i>
+                        <span class="text-lg">wow.waters.info@gmail.com</span>
+                    </div>
+                </div>
+                <!-- Action Buttons -->
+                <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-4">
+                    <a href="tel:+91 8009574022" class="bg-secondary text-primary font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-2xl transition-all duration-300">
+                        <i class="fas fa-phone-alt mr-2"></i>Call Us Now
+                    </a>
+                    <a href="mailto:wow.waters.info@gmail.com" class="border-2 border-secondary text-secondary font-bold py-3 px-8 rounded-full shadow-lg hover:bg-secondary hover:text-primary transition-all duration-300">
+                        <i class="fas fa-envelope mr-2"></i>Email Us
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-text-color py-8">
+        <div class="container mx-auto px-6 text-center text-sm">
+            <p>&copy; 2025 WOW WATERS. All rights reserved. | Taste of Trust</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for mobile menu toggle -->
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+
+</body>
+</html>
